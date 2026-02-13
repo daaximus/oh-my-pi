@@ -70,6 +70,17 @@ export class UiHelpers {
 		this.ctx.ui.requestRender();
 	}
 
+	/** Clear the last status message if present */
+	clearStatus(): void {
+		if (this.ctx.lastStatusText && this.ctx.lastStatusSpacer) {
+			this.ctx.chatContainer.removeChild(this.ctx.lastStatusSpacer);
+			this.ctx.chatContainer.removeChild(this.ctx.lastStatusText);
+			this.ctx.lastStatusSpacer = undefined;
+			this.ctx.lastStatusText = undefined;
+			this.ctx.ui.requestRender();
+		}
+	}
+
 	addMessageToChat(message: AgentMessage, options?: { populateHistory?: boolean }): void {
 		switch (message.role) {
 			case "bashExecution": {

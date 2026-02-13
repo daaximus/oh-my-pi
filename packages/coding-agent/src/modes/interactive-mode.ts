@@ -937,6 +937,7 @@ export class InteractiveMode implements InteractiveModeContext {
 		await this.#sttController.toggle(this.editor, {
 			showWarning: (msg: string) => this.showWarning(msg),
 			showStatus: (msg: string) => this.showStatus(msg),
+			clearStatus: () => this.#uiHelpers.clearStatus(),
 			onStateChange: (state: SttState) => {
 				this.statusLine.setSttState(state);
 				this.updateEditorTopBorder();

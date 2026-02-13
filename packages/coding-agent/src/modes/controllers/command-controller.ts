@@ -330,7 +330,7 @@ export class CommandController {
 	handleHotkeysCommand(): void {
 		const expandToolsKey = this.ctx.keybindings.getDisplayString("expandTools") || "Ctrl+O";
 		const planModeKey = this.ctx.keybindings.getDisplayString("togglePlanMode") || "Alt+Shift+P";
-		const sttKey = this.ctx.keybindings.getDisplayString("toggleSTT") || "Alt+H";
+		const sttKey = this.ctx.keybindings.getDisplayString("toggleSTT") || "Ctrl+H";
 		const hotkeys = `
 **Navigation**
 | Key | Action |

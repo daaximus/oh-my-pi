@@ -75,7 +75,7 @@ export const DEFAULT_APP_KEYBINDINGS: Record<AppAction, KeyId | KeyId[]> = {
 	tree: [],
 	fork: [],
 	resume: [],
-	toggleSTT: "alt+h",
+	toggleSTT: "ctrl+h",
 };
 
 /**

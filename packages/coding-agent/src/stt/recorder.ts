@@ -9,6 +9,7 @@ export interface RecordingHandle {
 }
 
 const isWindows = process.platform === "win32";
+const isMac = process.platform === "darwin";
 
 /**
  * Returns available recording tools in priority order.
@@ -77,7 +78,25 @@ async function startFFmpegRecording(outputPath: string): Promise<RecordingHandle
 			"-y",
 			outputPath,
 		];
+	} else if (isMac) {
+		// macOS uses AVFoundation (CoreAudio)
+		args = [
+			"ffmpeg",
+			"-f",
+			"avfoundation",
+			"-i",
+			":0", // :0 = default audio input
+			"-ar",
+			"16000",
+			"-ac",
+			"1",
+			"-sample_fmt",
+			"s16",
+			"-y",
+			outputPath,
+		];
 	} else {
+		// Linux uses PulseAudio
 		args = [
 			"ffmpeg",
 			"-f",

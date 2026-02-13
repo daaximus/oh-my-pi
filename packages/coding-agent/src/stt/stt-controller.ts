@@ -12,6 +12,7 @@ export type SttState = "idle" | "recording" | "transcribing";
 interface ToggleOptions {
 	showWarning(msg: string): void;
 	showStatus(msg: string): void;
+	clearStatus(): void;
 	onStateChange(state: SttState): void;
 }
 
@@ -106,11 +107,13 @@ export class STTController {
 				editor.insertText(text);
 			}
 			this.#setState("idle", options);
+			options.clearStatus();
 		} catch (err) {
 			const msg = err instanceof Error ? err.message : "Transcription failed";
 			options.showWarning(msg);
 			logger.error("STT transcription failed", { error: msg });
 			this.#setState("idle", options);
+			options.clearStatus();
 		} finally {
 			try {
 				await fs.rm(tempFile, { force: true });
